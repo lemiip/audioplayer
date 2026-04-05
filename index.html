@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+    <style>
+        .back{
+      background: linear-gradient(
+  180deg,
+  #bd4e8b 0%,
+  #a13a7d 30%,
+  #380f2a 60%,
+  #1b0311 100%
+);
+        }
+        .range {
+  -webkit-appearance: none; /* убираем стандартный стиль */
+  width: 80%;
+  height: 3px;
+  background: #ddd;
+  border-radius: 5px;
+  outline: none;
+}
+
+/* линия (track) — Chrome */
+.range::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(to right, #ff4da6, #ff99cc);
+  border-radius: 5px;
+}
+
+/* кружок (thumb) — Chrome */
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #ff4da6;
+  border-radius: 50%;
+  cursor: pointer;
+  margin-top: -6px; /* центрирование */
+}
+
+/* Firefox */
+.range::-moz-range-track {
+  background: #ddd;
+  height: 6px;
+  border-radius: 5px;
+}
+
+.range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: #ff4da6;
+  border-radius: 50%;
+  cursor: pointer;
+}
+        
+    </style>
+</head>
+<body>
+    <div class="flex flex-col h-[530px] w-full back  ">
+        <audio src="" id="audio"></audio>
+        <div class="flex w-full">
+            <i class="fa-solid fa-magnifying-glass text-gray-100 opacity-70 py-6 px-2"></i>
+            <input id="addInput" class=" border border-gray-300 m-3 w-full text-gray-100 font-bold rounded-md py-2 px-4 h-[40px]" type="search" placeholder="Find on this page"/>
+            <button id="addBtn" class="w-[100px] h-[40px] rounded-md font-bold opacity-70 text-gray-100 border-1 border-gray-300 py-2 m-3">Sort</button>
+        </div>
+        <div>
+            <img class="object-cover w-[210px] h-[210px] mx-auto my-5 " src="Screenshot 2026-04-04 191110.png" alt=""/>
+            <ul class="flex text-[.7rem] gap-1 text-gray-100 mx-3 cursor-pointer font-bold"> 
+                <li><a href="https://open.spotify.com/artist/5ZS223C6JyBfXasXxrRqOk?si=716c3789c410408d" target="_blank">Jhené  Aiko</a>,</li>
+                <li><a href="https://open.spotify.com/artist/3TVXtAsR1Inumwj472S9r4?si=PihbiVaWSz6PuKrekRiBuA" target="_blank">Drake</a></li>
+                <li> and <a href="https://open.spotify.com/artist/57LYzLEk2LcFghVwuWbcuS?si=il1iDuAxTkWQMdeiB_BKPg" target="_blank">Summer Walker</a></li>
+            </ul>
+            <div class="flex py-3 gap-2 mx-3">
+                <img src="spotify.png" class="w-[50px] h-[50px] rounded-[50%]  object-cover " alt="">
+                <a href="https://open.spotify.com/" class="text-gray-100 py-3 cursor-pointer font-bold">Spotify</a>
+            </div>
+            <p class="text-gray-100 mx-3 text-[.7rem]"><b class="text-[.8rem]">About</b> recommendations and the impact of promotion</p>
+        </div>
+        <div class="flex justify-end mx-3 my-2">
+        <div class="flex flex-col w-[50px] h-[50px] rounded-[50%] bg-green-500 items-center my-3 topPlay justify-center">
+            <i class="fa-solid fa-play text-[1.3rem] topBtn"></i>
+            <i class="fa-solid fa-pause  text-black text-[1.3rem] topBtn1" style="display: none;"></i>
+        </div>
+        </div>
+    </div>
+    <div class="bg-zinc-900 h-[900px] w-full flex flex-col " id="detail">
+        <!-- <div class="flex items-center gap-2">
+            <img src="Screenshot 2026-04-04 191110.png" alt="" class="w-[60px] rounded-md h-[60px] object-cover mx-3 my-3">
+            <div class="flex flex-col items-start">
+                <p class="text-white">Like that </p>
+                <p class="text-zinc-300">1600j</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <img src="Screenshot 2026-04-04 191110.png" alt="" class="w-[60px] rounded-md h-[60px] object-cover mx-3 my-3">
+            <div class="flex flex-col items-start">
+                <p class="text-white">Like that </p>
+                <p class="text-zinc-300">1600j</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <img src="Screenshot 2026-04-04 191110.png" alt="" class="w-[60px] rounded-md h-[60px] object-cover mx-3 my-3">
+            <div class="flex flex-col items-start">
+                <p class="text-white">Like that </p>
+                <p class="text-zinc-300">1600j</p>
+            </div>
+        </div> -->
+        
+    </div>
+    <div class="bg-black h-[65px] flex flex-col w-full bottom-0 gap-2 fixed p-[20px]">
+        <input type="range"  min="0" max="100" value="0" class=" range self-center"/> 
+        <div class="self-center text-white cursor-pointer my-3 flex gap-4">
+            <i class="fa-solid fa-backward btns"></i>
+            <i class="fa-solid fa-play  btns"></i>
+            <i class="fa-solid fa-pause  btns" style="display: none;"></i>
+            <i class="fa-solid fa-forward  btns"></i>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
