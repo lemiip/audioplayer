@@ -119,21 +119,33 @@ topPlay.addEventListener("click", () => {
 });
 
 songsAdd()
-function songsAdd(list=songList){
+function songsAdd(list = songList){
     detail.innerHTML = "";
 
-    list.forEach((song)=>{
+    list.forEach((song, index) => {
+        const isActive = index === i;
+
         detail.innerHTML += `
-        <div class="flex items-center gap-2 cursor-pointer" onclick="playSong(${songList.indexOf(song)})">
+        <div 
+            class="flex items-center hover:bg-zinc-700 gap-2 cursor-pointer"
+            onclick="playSong(${index})"
+        >
             <img src="./assets/songs/images/${song.songImg}" 
             class="w-[60px] rounded-md h-[60px] object-cover mx-3 my-3">
+
             <div class="flex flex-col items-start">
-                <p class="text-white">${song.songName}</p>
-                <p class="text-zinc-300">${song.artistName}</p>
+                <p class="${isActive ? "text-green-500" : "text-white"}">
+                    ${song.songName}
+                </p>
+                <p class="${isActive ? "text-green-400" : "text-zinc-300"}">
+                    ${song.artistName}
+                </p>
             </div>
         </div>`;
     });
 }
+
+
 function playSong(index){
     i = index;
     audio.src = `./assets/${songList[i].songPath}`;
@@ -158,6 +170,7 @@ forward.addEventListener("click",()=>{
 
     audio.src = `./assets/${songList[i].songPath}`;
     audioPlay();
+    songsAdd()
 });
 backward.addEventListener("click",()=>{
     if(i !== 0){
@@ -168,6 +181,7 @@ backward.addEventListener("click",()=>{
 
     audio.src = `./assets/${songList[i].songPath}`; 
     audioPlay();
+    songsAdd()
 });
 
 audio.addEventListener("timeupdate",()=>{
